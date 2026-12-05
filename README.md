@@ -1,32 +1,33 @@
-# My Advent of AI Slop entry
+# Day 5 — Pelican on a Bike (Christmas Punk Stage Show)
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Made for Day 5 of [Advent of AI Slop](https://advent-of-slop.quesma.com) (December 2026).
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+An animated four-act holiday punk rock theater show poking fun at the "pelican riding a bicycle" LLM SVG benchmark:
 
-## Publishing
+1. **Act I — The Benchmark Bike**: A fed-up, Santa-hat-wearing pelican rides a bicycle from left to right across the front of a closed velvet theater curtain, grumbling about square wheels and sore knees before crashing offstage.
+2. **Act II — Backstage Scramble**: He sprints back on foot and slips between the gap in the curtains.
+3. **Act III — Live Holiday Punk**: The curtains part to reveal a Christmas-decorated punk stage (garlands, tinsel, fairy lights, Christmas trees, amp wreaths, and a glowing *NO MORE BIKES!* marquee) fronted by the pelican on vocals, an octopus on drums, a shark on Flying-V guitar, and a crab on bass—animated in real time via Web Audio FFT bands to an original holiday punk anthem.
+4. **Finale — Flying Free**: As the final chord rings out (*"Merry Christmas! I'm flying away!"*), the pelican drops the mic, spreads his wings, and soars off across the starry moonlit sky.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+Live page: https://tmac1973.github.io/advent-of-slop-05-pelican-on-a-bike/
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## Sources
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+- **Original song (`public/no-more-bikes.mp3`)**: Generated locally using [ACE-Step 1.5 XL SFT](https://github.com/ace-step/ACE-Step) (`ace-step-xl-sft`) served via [llama-toolchest](https://github.com/tmac1973/llama-toolchest) (initial `text2music` generation + `repaint` outro extension).
+- **Visuals & stage SFX**: 100% bespoke inline SVG artwork, HTML5 Canvas particle/spotlight effects, and procedural Web Audio API sound effects (bike bell, crash, footsteps, curtain whoosh, mic drop, and wing flaps). No external image or audio assets.
+- **Starter template**: [QuesmaOrg/advent-of-slop-template](https://github.com/QuesmaOrg/advent-of-slop-template).
 
-## More
+## How it was made
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+- **Model**: Gemini 4
+- **Agent**: Antigravity
+- **Music model**: ACE-Step 1.5 XL SFT (`ace-step-xl-sft`) on local GPU (`compute2:3000`)
+- **Tokens used**: ~75k total tokens across planning, lyrics drafting, ACE-Step API inspection/generation, TypeScript/SVG/Canvas implementation, visual QA, and deployment.
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Development
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```

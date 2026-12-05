@@ -1,0 +1,432 @@
+:root {
+  --bg-dark: #07050c;
+  --velvet-red: #8e1120;
+  --holly-green: #0f5c3a;
+  --gold: #f5c84c;
+  --cream: #fff5df;
+  --punk-pink: #ff2a6d;
+  --punk-cyan: #22f3e6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #190c1c 0%, #07050c 72%, #030206 100%);
+  color: var(--cream);
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.theater-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-viewport {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.9),
+    0 0 120px rgba(180, 20, 48, 0.22);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #090612;
+  cursor: pointer;
+}
+
+.stage-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Title / Start Overlay */
+.overlay-card {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 45%, rgba(20, 4, 12, 0.42), rgba(7, 3, 10, 0.78));
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.overlay-card.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.playbill {
+  position: relative;
+  max-width: 560px;
+  width: 92%;
+  padding: 1.8rem 2rem 1.7rem;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(24, 9, 18, 0.94), rgba(11, 20, 18, 0.95));
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    0 0 0 6px rgba(142, 17, 32, 0.55),
+    inset 0 0 28px rgba(245, 200, 76, 0.14);
+}
+
+.playbill-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(184, 24, 44, 0.32);
+  border: 1px solid rgba(245, 200, 76, 0.5);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.playbill h1 {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow:
+    0 3px 0 #9f1227,
+    0 6px 24px rgba(255, 42, 109, 0.45);
+  margin-bottom: 0.55rem;
+}
+
+.playbill-sub {
+  font-size: clamp(0.92rem, 1.7vw, 1.06rem);
+  line-height: 1.45;
+  color: #f3dfb9;
+  margin-bottom: 1.2rem;
+}
+
+.playbill-cast {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+}
+
+.cast-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 245, 223, 0.2);
+  color: #ffe8ba;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.btn-primary {
+  appearance: none;
+  border: 2px solid #ffe494;
+  border-radius: 999px;
+  padding: 0.85rem 1.9rem;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1a080d;
+  background: linear-gradient(180deg, #ffe27a 0%, #f5b427 100%);
+  box-shadow:
+    0 6px 0 #944e06,
+    0 12px 30px rgba(245, 180, 39, 0.45);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 #944e06,
+    0 16px 36px rgba(245, 180, 39, 0.58);
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 3px 0 #944e06,
+    0 6px 14px rgba(245, 180, 39, 0.35);
+}
+
+.btn-secondary {
+  appearance: none;
+  border: 1.5px solid rgba(255, 232, 186, 0.45);
+  border-radius: 999px;
+  padding: 0.8rem 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cream);
+  background: rgba(15, 45, 34, 0.72);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(25, 76, 56, 0.85);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.audio-note {
+  margin-top: 0.85rem;
+  font-size: 0.76rem;
+  color: rgba(255, 240, 210, 0.68);
+}
+
+/* Lyrics Banner */
+.lyrics-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 3.45rem;
+  transform: translateX(-50%);
+  z-index: 10;
+  max-width: min(88%, 760px);
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(11, 7, 18, 0.82);
+  border: 1.5px solid rgba(245, 200, 76, 0.5);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.lyrics-bar.visible {
+  opacity: 1;
+}
+
+.lyrics-bar.chorus {
+  border-color: #ff477e;
+  background: rgba(34, 7, 22, 0.88);
+  box-shadow: 0 0 24px rgba(255, 42, 109, 0.42);
+}
+
+.lyrics-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.1rem;
+}
+
+.lyrics-line {
+  font-size: clamp(0.9rem, 2.05vw, 1.32rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #fffaf0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom Stage Controls */
+.controls-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 0.65rem;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(12, 9, 19, 0.78);
+  border: 1px solid rgba(245, 200, 76, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.controls-dock.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 245, 223, 0.22);
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.ctrl-btn:hover {
+  background: rgba(245, 200, 76, 0.22);
+  border-color: var(--gold);
+}
+
+.ctrl-btn.active {
+  background: rgba(184, 35, 47, 0.68);
+  border-color: var(--gold);
+}
+
+.progress-wrap {
+  width: clamp(70px, 14vw, 150px);
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin: 0 0.25rem;
+  cursor: pointer;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff3562, #f5c84c, #27e89b);
+  border-radius: 999px;
+  transition: width 0.12s linear;
+}
+
+.phase-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.75rem;
+  z-index: 12;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(11, 8, 18, 0.74);
+  border: 1px solid rgba(245, 200, 76, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.phase-badge.visible {
+  opacity: 1;
+}
+
+/* Finale Card */
+.finale-card {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%) scale(0.92);
+  z-index: 16;
+  max-width: 500px;
+  width: 90%;
+  padding: 1.5rem 1.8rem;
+  text-align: center;
+  background: linear-gradient(155deg, rgba(16, 10, 26, 0.92), rgba(14, 35, 26, 0.93));
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(245, 200, 76, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+}
+
+.finale-card.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.finale-card h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 3px 0 #8d1323;
+  margin-bottom: 0.45rem;
+}
+
+.finale-card p {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #f7e6c4;
+  margin-bottom: 1.15rem;
+}
+
+@media (max-width: 640px) {
+  .controls-dock {
+    gap: 0.3rem;
+    padding: 0.3rem 0.45rem;
+  }
+  .ctrl-btn {
+    padding: 0.28rem 0.52rem;
+    font-size: 0.68rem;
+  }
+  .lyrics-bar {
+    bottom: 3.1rem;
+    padding: 0.38rem 0.8rem;
+  }
+  .playbill {
+    padding: 1.25rem 1.2rem;
+  }
+}
